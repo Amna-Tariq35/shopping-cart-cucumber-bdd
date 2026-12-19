@@ -35,17 +35,19 @@ Feature: Shopping Cart Management
     And the customer adds 1 "Notebook" to the cart
     Then the cart subtotal should be $9.00
 
-  @regression
-  Scenario: Charge shipping for subtotal below $50
-    When the customer adds 1 "Backpack" to the cart
-    Then the shipping cost should be $5.00
+  Rule: Shipping charges depend on the discounted subtotal
 
-  @regression
-  Scenario: Free shipping for subtotal of $50 or more
-    When the customer adds 1 "Backpack" to the cart
-    And the customer adds 2 "Headphones" to the cart
-    Then the cart subtotal should be $160.00
-    And the shipping cost should be $0.00
+    @regression
+    Scenario: Charge shipping for subtotal below $50
+      When the customer adds 1 "Backpack" to the cart
+      Then the shipping cost should be $5.00
+
+    @regression
+    Scenario: Free shipping for subtotal of $50 or more
+      When the customer adds 1 "Backpack" to the cart
+      And the customer adds 2 "Headphones" to the cart
+      Then the cart subtotal should be $160.00
+      And the shipping cost should be $0.00
 
   @negative
   Scenario: Refuse to add an item with zero quantity
@@ -76,10 +78,10 @@ Feature: Shopping Cart Management
 
     Examples:
       | subtotal | code   | discountedSubtotal | shipping | error        |
-      | $50.00   | SAVE10 | $45.00             | $5.00    |              |
-      | $100.00  | SAVE10 | $90.00             | $0.00    |              |
-      | $99.00   | SAVE20 | $99.00             | $0.00    |              |
-      | $100.00  | SAVE20 | $80.00             | $0.00    |              |
-      | $50.00   | WRONG  | $50.00             | $0.00    | Invalid code |
-      | $49.00   | SAVE10 | $44.10             | $5.00    |              |
-      | $50.00   | SAVE10 | $45.00             | $5.00    |              |
+      | $50.00   | SAVE10 | $45.00              | $5.00    |              |
+      | $100.00  | SAVE10 | $90.00              | $0.00    |              |
+      | $99.00   | SAVE20 | $99.00              | $0.00    |              |
+      | $100.00  | SAVE20 | $80.00              | $0.00    |              |
+      | $50.00   | WRONG  | $50.00              | $0.00    | Invalid code |
+      | $49.00   | SAVE10 | $44.10              | $5.00    |              |
+      | $50.00   | SAVE10 | $45.00              | $5.00    |              |
